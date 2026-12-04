@@ -1,0 +1,26 @@
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FDFBF7; }
+::-webkit-scrollbar-thumb { background: #D9C5A0; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #B89758; }
+
+.excel-grid th, .excel-grid td { border: 1px solid #E2D9C8; }
+
+.col-header-white { background-color: #F8FAFC; color: #334155; border-bottom: 2px solid #CBD5E1; }
+.col-cell-white { background-color: #FFFFFF; }
+
+.col-header-green { background-color: #DCFCE7; color: #14532D; border-bottom: 2px solid #86EFAC; }
+.col-cell-green { background-color: #F0FDF4; }
+
+.col-header-orange { background-color: #FFEDD5; color: #9A3412; border-bottom: 2px solid #FDBA74; }
+.col-cell-orange { background-color: #FFF7ED; }
+
+.col-header-red { background-color: #FEE2E2; color: #991B1B; border-bottom: 2px solid #FCA5A5; }
+.col-cell-red { background-color: #FEF2F2; }
+
+.col-header-total { background-color: #FEF3C7; color: #78350F; border-bottom: 2px solid #F59E0B; }
+.col-cell-total { background-color: #FFFBEB; }
+
+.col-header-pbs { background-color: #F3E8FF; color: #581C87; border-bottom: 2px solid #C084FC; }
+.col-cell-pbs { background-color: #FAF5FF; }
+
+.filter-dropdown-menu { max-height: 290px; overflow-y: auto; }

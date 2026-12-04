@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUKTI GOLD PVT LTD — Customer Receivables Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FDFBF7; }
+    ::-webkit-scrollbar-thumb { background: #D9C5A0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B89758; }
+
+    .excel-grid th, .excel-grid td { border: 1px solid #E2D9C8; }
+
+    .col-header-white { background-color: #F8FAFC; color: #334155; border-bottom: 2px solid #CBD5E1; }
+    .col-cell-white { background-color: #FFFFFF; }
+
+    .col-header-green { background-color: #DCFCE7; color: #14532D; border-bottom: 2px solid #86EFAC; }
+    .col-cell-green { background-color: #F0FDF4; }
+
+    .col-header-orange { background-color: #FFEDD5; color: #9A3412; border-bottom: 2px solid #FDBA74; }
+    .col-cell-orange { background-color: #FFF7ED; }
+
+    .col-header-red { background-color: #FEE2E2; color: #991B1B; border-bottom: 2px solid #FCA5A5; }
+    .col-cell-red { background-color: #FEF2F2; }
+
+    .col-header-total { background-color: #FEF3C7; color: #78350F; border-bottom: 2px solid #F59E0B; }
+    .col-cell-total { background-color: #FFFBEB; }
+
+    .col-header-pbs { background-color: #F3E8FF; color: #581C87; border-bottom: 2px solid #C084FC; }
+    .col-cell-pbs { background-color: #FAF5FF; }
+
+    .filter-dropdown-menu { max-height: 290px; overflow-y: auto; }
+  </style>
+</head>
+<body class="bg-[#FDFBF7] text-slate-800 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white border-b-2 border-amber-200/80 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Name -->
+      <div class="flex items-center gap-3.5 shrink-0">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden border border-amber-200 shadow-2xs bg-[#FFFDF0] flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <rect width="200" height="200" fill="#FFFCC8"/>
+            <circle cx="100" cy="100" r="88" fill="#FFFFFF"/>
+            <g fill="#E11D1D">
+              <polygon points="100,14 96,32 104,32" transform="rotate(0 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(9 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(18 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(27 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(36 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(45 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(54 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(63 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(72 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(81 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(90 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(99 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(108 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(117 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(126 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(135 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(144 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(153 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(162 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(171 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(180 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(189 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(198 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(207 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(216 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(225 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(234 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(243 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(252 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(261 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(270 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(279 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(288 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(297 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(306 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(315 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(324 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(333 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(342 100 100)"/>
+              <polygon points="100,14 96,32 104,32" transform="rotate(351 100 100)"/>
+            </g>
+            <circle cx="100" cy="100" r="69" fill="#FFEC00" stroke="#F59E0B" stroke-width="1.5"/>
+            <g fill="#E11D1D">
+              <polygon points="94,58 134,58 134,66 94,66"/>
+              <polygon points="58,64 66,64 66,104 72,104 72,112 58,112"/>
+              <polygon points="66,134 106,134 106,142 66,142"/>
+              <polygon points="128,94 142,94 142,140 134,140 134,102 128,102"/>
+            </g>
+            <g fill="#C8A252" stroke="#9A7B36" stroke-width="1">
+              <circle cx="100" cy="70" r="3"/>
+              <rect x="93" y="75" width="14" height="3.5" rx="1.5"/>
+              <rect x="91" y="80" width="18" height="3.5" rx="1.5"/>
+              <path d="M100,86 C86,78 72,86 73,104 C74,118 82,127 88,130 C83,120 82,106 88,102 C93,99 96,104 96,110 C96,118 100,129 107,136 C103,125 103,114 105,107 C107,101 112,99 116,103 C121,108 119,122 112,132 C121,126 127,115 127,102 C127,86 113,78 100,86 Z"/>
+              <circle cx="87" cy="109" r="2.2"/>
+              <circle cx="112" cy="109" r="2.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="leading-tight">
+          <h1 class="text-base sm:text-xl font-black tracking-tight text-slate-900 uppercase">
+            Mukti Gold <span class="text-amber-600">PVT LTD</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs font-bold text-amber-800 tracking-wide mt-0.5">
+            Thank you Universe for timely receipt of receivable
+          </p>
+        </div>
+      </div>
+
+      <!-- Center: Static Label -->
+      <div class="px-4 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-black text-xs sm:text-sm tracking-wide shadow-2xs flex items-center gap-2 select-none">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        <span>Customer Receivables</span>
+      </div>
+
+      <!-- Right: Search + Role Switcher -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-40 sm:w-60">
+          <i class="ph ph-magnifying-glass absolute left-3 top-2.5 text-amber-600 text-sm"></i>
+          <input type="text" id="partySearchInput" oninput="applyFilters()" placeholder="Search Party name..." class="w-full h-9 bg-amber-50/50 border border-amber-200/80 text-xs rounded-xl pl-9 pr-3 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium transition">
+        </div>
+
+        <div class="hidden sm:block h-7 w-px bg-amber-200"></div>
+
+        <div class="flex items-center gap-2.5 bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200/90 rounded-xl px-3 py-1.5 shadow-2xs shrink-0">
+          <div class="relative">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center font-black text-xs shadow-xs" id="avatarInitials">MJ</div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+          <div class="flex flex-col text-left">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold text-slate-900" id="userNameLabel">Mahendra Jain</span>
+              <span class="text-[9px] font-mono px-1.5 py-0.2 bg-white rounded border border-amber-200 text-amber-900 font-bold" id="userBadgeRole">ALL ZONE</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-slate-500 font-medium">Role:</span>
+              <select id="userRoleSelect" onchange="handleRoleChange(this.value)" class="bg-transparent border-0 p-0 text-[10px] font-bold text-amber-800 cursor-pointer focus:ring-0">
+                <option value="ALL_ZONE" selected>Mahendra Jain (All Zone)</option>
+                <option value="OPERATIONS">Tarak Shah (Operations)</option>
+                <option value="PAYMENT_COORD">Ujjwala Pawaskar (Payment Coord)</option>
+                <option value="EDITOR">Manish (Editor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="max-w-[1800px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 flex-1 space-y-5">
+
+    <!-- TWO SUMMARY CARDS: ONLY TOTAL SECTION ON FRONT + DROP OPTION FOR DIVISION DETAILS -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+
+      <!-- CARD 1: OVERALL RECEIVABLE -->
+      <div class="bg-white rounded-2xl border-2 border-amber-300 shadow-sm overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-amber-950 px-4 py-2.5 flex items-center justify-between border-b border-amber-300">
+          <div class="flex items-center gap-2">
+            <i class="ph-fill ph-coins text-amber-950 text-lg"></i>
+            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider">OVERALL RECEIVABLE</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono font-black px-2.5 py-0.5 rounded-full bg-white/90 text-amber-900 border border-amber-300 shadow-2xs">TOTAL</span>
+            <button onclick="toggleSummaryCardDrop('overall')" id="btnDropOverall" class="px-2.5 py-1 rounded-lg bg-amber-950 text-amber-100 hover:bg-slate-900 text-[10px] font-extrabold flex items-center gap-1 shadow-2xs transition cursor-pointer" title="Show/Hide Division Details">
+              <span>Division Details</span>
+              <i id="iconDropOverall" class="ph-bold ph-caret-down text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse excel-grid text-xs">
+            <thead>
+              <tr class="bg-amber-50 text-amber-950 font-black uppercase text-[10px] sm:text-[11px]">
+                <th class="py-2 px-3 w-44 text-left bg-amber-100/70">Division</th>
+                <th class="py-2 px-3">Gold + Labour + Colour Stone Amt</th>
+                <th class="py-2 px-3">Diamond Amt</th>
+                <th class="py-2 px-3 bg-purple-50 text-purple-950">PBS Amt</th>
+              </tr>
+              <tr class="bg-amber-200/90 text-amber-950 font-black text-xs border-b-2 border-amber-500 shadow-2xs">
+                <td class="py-2.5 px-3 text-left font-sans uppercase tracking-wider text-[11px] bg-amber-300/80">TOTAL</td>
+                <td class="py-2.5 px-3 font-mono text-amber-950 text-sm" id="totRecFine">0 g</td>
+                <td class="py-2.5 px-3 font-mono text-slate-950 text-sm" id="totRecAmt">0.00L</td>
+                <td class="py-2.5 px-3 font-mono text-purple-950 bg-purple-200/70 text-sm" id="totRecPbs">0.00L</td>
+              </tr>
+            </thead>
+            <tbody id="totalReceivablesTableBody" class="hidden font-mono font-bold text-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CARD 2: OVERDUE RECEIVABLES -->
+      <div class="bg-white rounded-2xl border-2 border-rose-300 shadow-sm overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-rose-500 via-rose-400 to-orange-400 text-white px-4 py-2.5 flex items-center justify-between border-b border-rose-300">
+          <div class="flex items-center gap-2">
+            <i class="ph-fill ph-warning-circle text-white text-lg"></i>
+            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider">OVERDUE RECEIVABLES</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono font-black px-2.5 py-0.5 rounded-full bg-white text-rose-800 shadow-2xs">RED + ORANGE</span>
+            <button onclick="toggleSummaryCardDrop('overdue')" id="btnDropOverdue" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-100 hover:bg-slate-900 text-[10px] font-extrabold flex items-center gap-1 shadow-2xs transition cursor-pointer" title="Show/Hide Division Details">
+              <span>Division Details</span>
+              <i id="iconDropOverdue" class="ph-bold ph-caret-down text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse excel-grid text-xs">
+            <thead>
+              <tr class="bg-rose-50 text-rose-950 font-black uppercase text-[10px] sm:text-[11px]">
+                <th class="py-2 px-3 w-44 text-left bg-rose-100/70">Division</th>
+                <th class="py-2 px-3">Gold + Labour + Colour Stone Amt</th>
+                <th class="py-2 px-3">Diamond Amt</th>
+                <th class="py-2 px-3 bg-purple-50 text-purple-950">PBS Amt</th>
+              </tr>
+              <tr class="bg-rose-200/90 text-rose-950 font-black text-xs border-b-2 border-rose-500 shadow-2xs">
+                <td class="py-2.5 px-3 text-left font-sans uppercase tracking-wider text-[11px] bg-rose-300/80">RED + ORANGE</td>
+                <td class="py-2.5 px-3 font-mono text-rose-950 text-sm" id="ovdRecFine">0 g</td>
+                <td class="py-2.5 px-3 font-mono text-rose-950 text-sm" id="ovdRecAmt">0.00L</td>
+                <td class="py-2.5 px-3 font-mono text-purple-950 bg-purple-200/70 text-sm" id="ovdRecPbs">0.00L</td>
+              </tr>
+            </thead>
+            <tbody id="overdueReceivablesTableBody" class="hidden font-mono font-bold text-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CLEAN FILTER BAR -->
+    <div class="bg-white rounded-2xl border border-amber-200/90 shadow-2xs p-3.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5 mr-1">
+          <i class="ph-fill ph-funnel text-amber-600 text-sm"></i>
+          <span>Filters:</span>
+        </span>
+
+        <!-- 1. ZONE MULTI-SELECT DROPDOWN -->
+        <div class="relative">
+          <button id="zoneDropdownBtn" onclick="toggleDropdown('zoneMenu')" class="h-9 px-3.5 bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 rounded-xl text-xs font-bold text-slate-800 flex items-center gap-2 transition cursor-pointer">
+            <i class="ph-bold ph-map-pin text-amber-600"></i>
+            <span id="zoneDropdownLabel">Zone: All (5)</span>
+            <i class="ph-bold ph-caret-down text-amber-700 text-xs"></i>
+          </button>
+
+          <div id="zoneMenu" class="hidden absolute top-11 left-0 z-50 w-56 bg-white rounded-xl shadow-xl border border-amber-200 p-2.5 filter-dropdown-menu space-y-1">
+            <div class="pb-1.5 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-amber-700 uppercase">Select Zones</span>
+              <button onclick="toggleAllZones(true)" class="text-[10px] font-bold text-amber-700 hover:underline">All</button>
+            </div>
+            <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs font-bold text-slate-800 cursor-pointer">
+              <input type="checkbox" id="cbZoneAll" checked onchange="toggleAllZones(this.checked)" class="rounded text-amber-600 w-4 h-4">
+              <span>All Zones</span>
+            </label>
+            <div class="pt-1 space-y-1 border-t border-slate-100">
+              <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs text-slate-700 cursor-pointer"><input type="checkbox" value="West" class="zone-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleZoneChange()"><span>West Zone</span></label>
+              <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs text-slate-700 cursor-pointer"><input type="checkbox" value="North" class="zone-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleZoneChange()"><span>North Zone</span></label>
+              <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs text-slate-700 cursor-pointer"><input type="checkbox" value="South" class="zone-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleZoneChange()"><span>South Zone</span></label>
+              <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs text-slate-700 cursor-pointer"><input type="checkbox" value="East" class="zone-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleZoneChange()"><span>East Zone</span></label>
+              <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded-lg text-xs text-slate-700 cursor-pointer"><input type="checkbox" value="Central" class="zone-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleZoneChange()"><span>Central Zone</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DIVISION MULTI-SELECT DROPDOWN -->
+        <div class="relative">
+          <button id="divDropdownBtn" onclick="toggleDropdown('divMenu')" class="h-9 px-3.5 bg-indigo-50/70 hover:bg-indigo-100/80 border border-indigo-200 rounded-xl text-xs font-bold text-indigo-950 flex items-center gap-2 transition cursor-pointer">
+            <i class="ph-bold ph-squares-four text-indigo-600"></i>
+            <span id="divDropdownLabel">Division: All (5)</span>
+            <i class="ph-bold ph-caret-down text-indigo-600 text-xs"></i>
+          </button>
+
+          <div id="divMenu" class="hidden absolute top-11 left-0 z-50 w-64 bg-white rounded-xl shadow-xl border border-indigo-200 p-2.5 filter-dropdown-menu space-y-1">
+            <div class="pb-1.5 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-indigo-700 uppercase">Select Divisions</span>
+              <button onclick="toggleAllDivisions(true)" class="text-[10px] font-bold text-indigo-700 hover:underline">All</button>
+            </div>
+            <label class="flex items-center gap-2 px-2 py-1 hover:bg-indigo-50 rounded-lg text-xs font-bold text-slate-800 cursor-pointer">
+              <input type="checkbox" id="cbDivAll" checked onchange="toggleAllDivisions(this.checked)" class="rounded text-indigo-600 w-4 h-4">
+              <span>All Divisions</span>
+            </label>
+            <div class="pt-1 space-y-1 border-t border-slate-100 text-xs">
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-indigo-50 rounded-lg text-slate-700 cursor-pointer">
+                <div class="flex items-center gap-2"><input type="checkbox" value="gd" class="div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleDivisionChange()"><span class="font-bold font-mono uppercase">gd</span></div>
+                <span class="text-[10px] text-slate-500 font-medium">Gold</span>
+              </label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-indigo-50 rounded-lg text-slate-700 cursor-pointer">
+                <div class="flex items-center gap-2"><input type="checkbox" value="rg" class="div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleDivisionChange()"><span class="font-bold font-mono uppercase">rg</span></div>
+                <span class="text-[10px] text-slate-500 font-medium">Rose Gold</span>
+              </label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-indigo-50 rounded-lg text-slate-700 cursor-pointer">
+                <div class="flex items-center gap-2"><input type="checkbox" value="ab" class="div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleDivisionChange()"><span class="font-bold font-mono uppercase">ab</span></div>
+                <span class="text-[10px] text-slate-500 font-medium">Aravat Bengal</span>
+              </label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-indigo-50 rounded-lg text-slate-700 cursor-pointer">
+                <div class="flex items-center gap-2"><input type="checkbox" value="d1" class="div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleDivisionChange()"><span class="font-bold font-mono uppercase">d1</span></div>
+                <span class="text-[10px] text-slate-500 font-medium">Diamond</span>
+              </label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-indigo-50 rounded-lg text-slate-700 cursor-pointer">
+                <div class="flex items-center gap-2"><input type="checkbox" value="l1" class="div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleDivisionChange()"><span class="font-bold font-mono uppercase">l1</span></div>
+                <span class="text-[10px] text-slate-500 font-medium">Luv Diamond</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. BAHUBALI DROPDOWN -->
+        <div class="relative">
+          <button id="bahubaliDropdownBtn" onclick="toggleDropdown('bahubaliMenu')" class="h-9 px-3.5 bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 rounded-xl text-xs font-bold text-amber-950 flex items-center gap-2 transition cursor-pointer">
+            <i class="ph-bold ph-users-three text-amber-600"></i>
+            <span id="bahubaliDropdownLabel">Bahubali: All</span>
+            <i class="ph-bold ph-caret-down text-amber-700 text-xs"></i>
+          </button>
+
+          <div id="bahubaliMenu" class="hidden absolute top-11 left-0 z-50 w-72 bg-white rounded-xl shadow-xl border border-amber-200 p-3 space-y-2.5">
+            <div class="pb-1.5 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-black text-amber-800 uppercase tracking-wider">Bahubali Incharge Team</span>
+              <button onclick="resetBahubaliFilters()" class="text-[10px] font-bold text-amber-700 hover:underline">Clear</button>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Payment Incharge</label>
+              <select id="selPaymentIncharge" onchange="updateBahubaliLabel(); applyFilters();" class="w-full h-8 bg-slate-50 border border-slate-200 text-xs rounded-lg px-2 font-semibold text-slate-800">
+                <option value="ALL">All Payment Incharges</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Sales Incharge</label>
+              <select id="selSalesIncharge" onchange="updateBahubaliLabel(); applyFilters();" class="w-full h-8 bg-slate-50 border border-slate-200 text-xs rounded-lg px-2 font-semibold text-slate-800">
+                <option value="ALL">All Sales Incharges</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Zone Incharge</label>
+              <select id="selZoneIncharge" onchange="updateBahubaliLabel(); applyFilters();" class="w-full h-8 bg-slate-50 border border-slate-200 text-xs rounded-lg px-2 font-semibold text-slate-800">
+                <option value="ALL">All Zone Incharges</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Reset & Unit Legend -->
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-[11px] text-slate-500 font-medium">
+          Format: <strong>Grams (no decimal)</strong> | <strong>Lakhs (L) / Crores (Cr &gt; 100L)</strong>
+        </span>
+        <button onclick="resetAllFilters()" class="h-9 px-3.5 bg-amber-100 hover:bg-amber-200/80 text-amber-950 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <i class="ph-bold ph-arrow-counter-clockwise"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MAIN LEDGER TABLE -->
+    <div class="bg-white rounded-2xl border-2 border-amber-200/90 shadow-xs overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-amber-50/90 via-white to-amber-50/50">
+        <div class="flex items-center gap-3">
+          <h2 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wider">
+            Customer / Receiver Due Line Ledgers
+          </h2>
+          <span id="rowCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+            0 Parties
+          </span>
+          <span id="dataSourceBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+            Sample Data
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Upload CSV / Google Sheet Modal Trigger -->
+          <button onclick="openDataImportModal()" class="text-xs font-bold px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i class="ph-bold ph-upload-simple text-amber-800"></i>
+            <span>Load CSV / Google Sheet</span>
+          </button>
+
+          <!-- Export Current Filtered Sheet -->
+          <button onclick="exportCurrentTableCSV()" class="text-xs font-bold px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i class="ph-bold ph-download-simple text-emerald-700"></i>
+            <span>Export Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <!-- TOP-PINNED TOTAL ROW DIRECTLY ABOVE WITHIN CREDIT DATE & ALL COLORS -->
+            <tr id="partyTableTopTotalRow" class="bg-amber-200/90 border-b-2 border-amber-500 font-black text-xs shadow-2xs"></tr>
+
+            <!-- COLUMN HEADERS -->
+            <tr class="text-[11px] font-black uppercase tracking-wider select-none">
+              <th class="py-3 px-3 text-center w-12 bg-amber-100/60 border-b border-r border-amber-200 text-amber-950">#</th>
+              <th class="py-3 px-4 min-w-[210px] bg-amber-100/60 border-b border-r border-amber-200 text-amber-950">PARTY NAME</th>
+              
+              <th class="py-3 px-3 min-w-[165px] col-header-white border-r border-slate-200 text-center">
+                <div class="flex items-center justify-center"><span class="inline-block w-10 h-4 rounded-full bg-white border-2 border-slate-300 shadow-2xs"></span></div>
+                <div class="text-[10px] font-extrabold text-slate-700 mt-1">Within Credit Date</div>
+              </th>
+
+              <th class="py-3 px-3 min-w-[165px] col-header-green border-r border-slate-200 text-center">
+                <div class="flex items-center justify-center"><span class="inline-block w-10 h-4 rounded-full bg-emerald-500 shadow-2xs"></span></div>
+                <div class="text-[10px] font-extrabold text-emerald-900 mt-1">Due Payment</div>
+              </th>
+
+              <th class="py-3 px-3 min-w-[175px] col-header-orange border-r border-slate-200 text-center">
+                <div class="flex items-center justify-center"><span class="inline-block w-10 h-4 rounded-full bg-amber-500 shadow-2xs"></span></div>
+                <div class="text-[10px] font-extrabold text-amber-900 mt-1">Credit Day + 10 Grace Day</div>
+              </th>
+
+              <th class="py-3 px-3 min-w-[165px] col-header-red border-r border-slate-200 text-center">
+                <div class="flex items-center justify-center"><span class="inline-block w-10 h-4 rounded-full bg-rose-500 shadow-2xs"></span></div>
+                <div class="text-[10px] font-extrabold text-rose-900 mt-1">Critical Overdue</div>
+              </th>
+
+              <th class="py-3 px-3.5 min-w-[175px] col-header-total border-r border-amber-300 text-center">
+                <div class="font-black">TOTAL</div>
+                <div class="text-[9px] font-bold text-amber-900 mt-0.5">All Colors Combined</div>
+              </th>
+
+              <th class="py-3 px-3.5 min-w-[140px] col-header-pbs border-r border-purple-200 text-center">
+                <div class="font-black">PBS AMT</div>
+                <div class="text-[9px] font-bold text-purple-800 mt-0.5">Pre-Settlement</div>
+              </th>
+
+              <th class="py-3 px-3 text-center min-w-[95px] bg-amber-100/60 border-b border-amber-200 text-amber-950">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody id="partyTableBody" class="divide-y divide-slate-200 font-normal text-slate-700"></tbody>
+        </table>
+      </div>
+
+      <div id="noResultsState" class="hidden py-14 px-4 text-center bg-white">
+        <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center mx-auto text-amber-500 mb-2.5 text-2xl"><i class="ph ph-funnel-simple"></i></div>
+        <h3 class="text-sm font-bold text-slate-800">No parties match selected filters</h3>
+        <button onclick="resetAllFilters()" class="mt-3 px-4 py-1.5 bg-amber-600 text-white rounded-xl text-xs font-bold hover:bg-amber-700 transition cursor-pointer">Reset Filters</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="bg-white border-t border-amber-200/80 py-3 px-4 text-center text-[11px] font-semibold text-slate-600">
+    &copy; 2026 Mukti Gold Pvt Ltd &bull; By Manish V.
+  </footer>
+
+  <!-- DATA IMPORT MODAL (CSV UPLOAD / GOOGLE SHEET LINK) -->
+  <div id="dataImportModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeDataImportModal()"></div>
+    <div class="relative z-10 bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-amber-300 overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-amber-950 flex items-center justify-between border-b border-amber-300">
+        <h3 class="text-sm font-black uppercase tracking-wider">Load Real Receivables Data</h3>
+        <button onclick="closeDataImportModal()" class="p-1 bg-white/70 hover:bg-white rounded-lg text-slate-900 cursor-pointer"><i class="ph-bold ph-x"></i></button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs bg-[#FDFBF7]">
+        <!-- Option A: Download Template & Upload CSV -->
+        <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">1. Upload CSV File (Saved from Excel)</span>
+            <button onclick="downloadSampleTemplateCSV()" class="text-[11px] font-bold text-amber-700 hover:underline flex items-center gap-1 cursor-pointer">
+              <i class="ph-bold ph-download-simple"></i>
+              <span>Download CSV Template</span>
+            </button>
+          </div>
+          <input type="file" id="csvFileInput" accept=".csv" onchange="handleCSVFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-950 hover:file:bg-amber-200 cursor-pointer">
+        </div>
+
+        <!-- Option B: Published Google Sheet CSV URL -->
+        <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2">
+          <label class="block font-extrabold text-slate-900">2. Or Paste Published Google Sheet CSV Link</label>
+          <p class="text-[11px] text-slate-500">In Google Sheets: <strong>File &rarr; Share &rarr; Publish to web &rarr; CSV</strong></p>
+          <div class="flex gap-2">
+            <input type="url" id="googleSheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="flex-1 h-8 px-2.5 bg-slate-50 border border-slate-300 rounded-lg text-xs">
+            <button onclick="loadFromGoogleSheetUrl()" class="px-3 h-8 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-xs cursor-pointer">Sync</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER POPUP MODAL -->
+  <div id="partyCenterModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity" onclick="closePartyModal()"></div>
+
+    <div class="relative z-10 bg-white w-full max-w-2xl rounded-2xl shadow-2xl border-2 border-amber-300 overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 text-amber-950 flex items-start justify-between gap-3 border-b border-amber-300">
+        <div>
+          <span class="text-[10px] font-black tracking-widest uppercase bg-white/80 px-2 py-0.5 rounded text-amber-950" id="modalPartyType">CUSTOMER RECEIVABLE</span>
+          <h3 class="text-base sm:text-lg font-black text-slate-950 leading-tight mt-1" id="modalPartyName">-</h3>
+          <p class="text-xs text-amber-950 font-mono font-bold mt-0.5" id="modalPartyMeta">-</p>
+        </div>
+        <button onclick="closePartyModal()" class="p-1.5 bg-white/70 hover:bg-white text-slate-800 rounded-xl transition cursor-pointer">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 bg-amber-50/90 border-b border-amber-200 flex flex-wrap items-center gap-3">
+        <div class="relative">
+          <button id="modalDivBtn" onclick="toggleModalDropdown('modalDivMenu')" class="h-8 px-3 bg-white hover:bg-amber-50 border border-amber-300 rounded-xl text-xs font-bold text-slate-800 flex items-center gap-2 shadow-2xs cursor-pointer">
+            <i class="ph-bold ph-squares-four text-indigo-600"></i>
+            <span id="modalDivLabel">Division Wise: All (5)</span>
+            <i class="ph-bold ph-caret-down text-slate-500 text-xs"></i>
+          </button>
+
+          <div id="modalDivMenu" class="hidden absolute top-10 left-0 z-50 w-60 bg-white rounded-xl shadow-xl border border-amber-200 p-2.5 space-y-1 text-xs">
+            <div class="pb-1 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Division Wise</span>
+              <button onclick="toggleAllModalDivs(true)" class="text-[10px] font-bold text-indigo-700 hover:underline">All</button>
+            </div>
+            <label class="flex items-center gap-2 px-2 py-1 hover:bg-slate-50 rounded font-bold cursor-pointer">
+              <input type="checkbox" id="cbModalDivAll" checked onchange="toggleAllModalDivs(this.checked)" class="rounded text-indigo-600 w-3.5 h-3.5">
+              <span>All Divisions</span>
+            </label>
+            <div class="pt-1 border-t border-slate-100 space-y-1">
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-slate-50 rounded cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" value="gd" class="modal-div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()"><span class="font-mono font-bold uppercase">gd</span></div><span class="text-[10px] text-slate-500">Gold</span></label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-slate-50 rounded cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" value="rg" class="modal-div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()"><span class="font-mono font-bold uppercase">rg</span></div><span class="text-[10px] text-slate-500">Rose Gold</span></label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-slate-50 rounded cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" value="ab" class="modal-div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()"><span class="font-mono font-bold uppercase">ab</span></div><span class="text-[10px] text-slate-500">Aravat Bengal</span></label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-slate-50 rounded cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" value="d1" class="modal-div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()"><span class="font-mono font-bold uppercase">d1</span></div><span class="text-[10px] text-slate-500">Diamond</span></label>
+              <label class="flex items-center justify-between px-2 py-1 hover:bg-slate-50 rounded cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" value="l1" class="modal-div-cb rounded text-indigo-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()"><span class="font-mono font-bold uppercase">l1</span></div><span class="text-[10px] text-slate-500">Luv Diamond</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button id="modalDayBtn" onclick="toggleModalDropdown('modalDayMenu')" class="h-8 px-3 bg-white hover:bg-amber-50 border border-amber-300 rounded-xl text-xs font-bold text-slate-800 flex items-center gap-2 shadow-2xs cursor-pointer">
+            <i class="ph-bold ph-calendar-blank text-amber-600"></i>
+            <span id="modalDayLabel">Daywise (Order Dates): All</span>
+            <i class="ph-bold ph-caret-down text-slate-500 text-xs"></i>
+          </button>
+
+          <div id="modalDayMenu" class="hidden absolute top-10 left-0 z-50 w-60 bg-white rounded-xl shadow-xl border border-amber-200 p-2.5 space-y-1 text-xs">
+            <div class="pb-1 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Order Dates</span>
+              <button onclick="toggleAllModalDays(true)" class="text-[10px] font-bold text-amber-700 hover:underline">All</button>
+            </div>
+            <label class="flex items-center gap-2 px-2 py-1 hover:bg-slate-50 rounded font-bold cursor-pointer">
+              <input type="checkbox" id="cbModalDayAll" checked onchange="toggleAllModalDays(this.checked)" class="rounded text-amber-600 w-3.5 h-3.5">
+              <span>All Order Dates</span>
+            </label>
+            <div id="modalOrderDatesList" class="pt-1 border-t border-slate-100 space-y-1 font-mono"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs flex-1 bg-[#FDFBF7]">
+        <div class="bg-white p-3.5 rounded-xl border border-amber-200/80 shadow-2xs">
+          <div class="text-xs font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+            <i class="ph-fill ph-users-three text-amber-600 text-sm"></i>
+            <span>Account Team & Incharge</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-2.5 bg-amber-50/50 rounded-xl border border-amber-200/70">
+              <span class="text-[10px] text-slate-500 block font-medium">Payment Incharge</span>
+              <span class="font-bold text-slate-900 text-xs mt-0.5 block" id="modalPaymentIncharge">-</span>
+            </div>
+            <div class="p-2.5 bg-amber-50/50 rounded-xl border border-amber-200/70">
+              <span class="text-[10px] text-slate-500 block font-medium">Sales Incharge</span>
+              <span class="font-bold text-slate-900 text-xs mt-0.5 block" id="modalSalesIncharge">-</span>
+            </div>
+            <div class="p-2.5 bg-amber-50/50 rounded-xl border border-amber-200/70">
+              <span class="text-[10px] text-slate-500 block font-medium">Zone Incharge</span>
+              <span class="font-bold text-slate-900 text-xs mt-0.5 block" id="modalZoneIncharge">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-2 border-amber-300 rounded-xl overflow-hidden bg-white shadow-2xs">
+          <div class="bg-amber-100/90 text-amber-950 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-amber-300">
+            <span class="text-[11px] font-black uppercase tracking-wider">Division & Order Date Breakdown</span>
+            <div class="flex items-center gap-2 font-mono text-xs font-black">
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-amber-300 text-amber-900" id="modalTopGrBadge">0GR</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white" id="modalTopAmtBadge">0.00L</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse excel-grid text-xs">
+              <thead>
+                <tr class="bg-amber-50 text-amber-950 font-black uppercase text-[10px]">
+                  <th class="py-2 px-3 text-left bg-amber-100/60">Division</th>
+                  <th class="py-2 px-2.5">Gold + Labour + Colour Stone Amt</th>
+                  <th class="py-2 px-2.5">Diamond Amt</th>
+                  <th class="py-2 px-2.5">Other Amt</th>
+                  <th class="py-2 px-2.5 bg-purple-50 text-purple-950">PBS Amt</th>
+                </tr>
+              </thead>
+              <tbody id="modalDivisionMatrixBody" class="font-mono font-bold text-slate-800"></tbody>
+              <tfoot>
+                <tr class="bg-amber-100/70 font-black text-slate-950 border-t-2 border-amber-400">
+                  <td class="py-2 px-3 text-left font-sans text-[11px]">TOTAL</td>
+                  <td class="py-2 px-2.5 font-mono text-amber-900" id="modalMatrixTotGr">0 g</td>
+                  <td class="py-2 px-2.5 font-mono text-slate-900" id="modalMatrixTotFineAmt">0.00L</td>
+                  <td class="py-2 px-2.5 font-mono text-blue-900" id="modalMatrixTotOtherAmt">0.00L</td>
+                  <td class="py-2 px-2.5 font-mono text-purple-950 bg-purple-100/70" id="modalMatrixTotPbsAmt">0.00L</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center gap-2.5 text-amber-950">
+          <i class="ph-fill ph-book-open-text text-amber-600 text-lg shrink-0"></i>
+          <p class="text-xs font-bold">The ledger is available in Rojmal.</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-amber-50/90 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="closePartyModal()" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition cursor-pointer">
+          Close
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="downloadRojmalCSV()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="Export Rojmal">
+            <i class="ph-bold ph-download-simple text-sm"></i>
+            <span>Rojmal</span>
+          </button>
+          <button onclick="downloadPbsCSV()" class="px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="Export PBS">
+            <i class="ph-bold ph-download-simple text-sm"></i>
+            <span>PBS</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-amber-500/40 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i class="ph-fill ph-check-circle text-amber-400 text-base"></i>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script>
+    const DIVISIONS = ["gd", "rg", "ab", "d1", "l1"];
+    const DIVISION_LABELS = {
+      gd: "GD — Gold",
+      rg: "RG — Rose Gold",
+      ab: "AB — Aravat Bengal",
+      d1: "D1 — Diamond",
+      l1: "L1 — Luv Diamond"
+    };
+
+    const STATUS_CONFIG = {
+      WHITE: {
+        label: "Within Credit Date",
+        pillBg: "bg-slate-50 text-slate-900",
+        leftBg: "bg-amber-50/70 text-amber-900",
+        border: "border-slate-300",
+        headerBg: "bg-slate-100 text-slate-800"
+      },
+      GREEN: {
+        label: "Due Payment",
+        pillBg: "bg-emerald-50/70 text-emerald-950",
+        leftBg: "bg-emerald-100/80 text-emerald-900",
+        border: "border-emerald-300",
+        headerBg: "bg-emerald-100/80 text-emerald-950"
+      },
+      ORANGE: {
+        label: "Credit Day + 10 Grace Day",
+        pillBg: "bg-amber-50/70 text-amber-950",
+        leftBg: "bg-amber-100/80 text-amber-900",
+        border: "border-amber-300",
+        headerBg: "bg-amber-100/80 text-amber-950"
+      },
+      RED: {
+        label: "Critical Overdue",
+        pillBg: "bg-rose-50/70 text-rose-950",
+        leftBg: "bg-rose-100/80 text-rose-900",
+        border: "border-rose-300",
+        headerBg: "bg-rose-100/80 text-rose-950"
+      },
+      ALL_COLORS: {
+        label: "TOTAL (All Colors)",
+        pillBg: "bg-amber-50 text-slate-950",
+        leftBg: "bg-amber-200/80 text-amber-950",
+        border: "border-amber-400",
+        headerBg: "bg-amber-200/80 text-amber-950"
+      },
+      PBS_ALL: {
+        label: "PBS AMT (All Colors)",
+        pillBg: "bg-purple-50 text-purple-950",
+        leftBg: "bg-purple-100 text-purple-900",
+        border: "border-purple-300",
+        headerBg: "bg-purple-100/80 text-purple-950"
+      }
+    };
+
+    let PARTIES_DATA = [
+      {
+        id: 1,
+        code: "C-1042",
+        name: "MANISH (Zaveri Bullion)",
+        zone: "West",
+        paymentIncharge: "Ramesh Sharma",
+        salesIncharge: "Kiran Patil",
+        zoneIncharge: "Vikas Deshmukh",
+        orders: [
+          {
+            orderNo: "ORD-101",
+            orderDate: "02-Nov-2026",
+            status: "WHITE",
+            divisions: {
+              gd: { gr: 60, fineAmt: 8500000, otherAmt: 450000, pbsAmt: 6200000 },
+              rg: { gr: 25, fineAmt: 3500000, otherAmt: 180000, pbsAmt: 2400000 },
+              ab: { gr: 15, fineAmt: 2100000, otherAmt: 120000, pbsAmt: 1500000 },
+              d1: { gr: 14, fineAmt: 800000,  otherAmt: 60000,  pbsAmt: 1200000 },
+              l1: { gr: 10, fineAmt: 250000,  otherAmt: 50000,  pbsAmt: 700000 }
+            }
+          },
+          {
+            orderNo: "ORD-108",
+            orderDate: "09-Nov-2026",
+            status: "GREEN",
+            divisions: {
+              gd: { gr: 20, fineAmt: 2100000, otherAmt: 90000, pbsAmt: 2500000 },
+              rg: { gr: 10, fineAmt: 1100000, otherAmt: 45000, pbsAmt: 1200000 },
+              ab: { gr: 5,  fineAmt: 550000,  otherAmt: 25000, pbsAmt: 800000 },
+              d1: { gr: 8,  fineAmt: 420000,  otherAmt: 20000, pbsAmt: 1200000 },
+              l1: { gr: 2,  fineAmt: 180000,  otherAmt: 10000, pbsAmt: 805000 }
+            }
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "C-2089",
+        name: "Kalyan Jewellers Regional Hub",
+        zone: "South",
+        paymentIncharge: "S. Venkat",
+        salesIncharge: "M. Namboodiri",
+        zoneIncharge: "A. Ramanathan",
+        orders: [
+          {
+            orderNo: "ORD-204",
+            orderDate: "05-Nov-2026",
+            status: "GREEN",
+            divisions: {
+              gd: { gr: 30, fineAmt: 400000, otherAmt: 25000, pbsAmt: 700000 },
+              rg: { gr: 20, fineAmt: 220000, otherAmt: 15000, pbsAmt: 450000 },
+              ab: { gr: 15, fineAmt: 150000, otherAmt: 10000, pbsAmt: 350000 },
+              d1: { gr: 55, fineAmt: 310000, otherAmt: 45000, pbsAmt: 750000 },
+              l1: { gr: 20, fineAmt: 40000,  otherAmt: 10000, pbsAmt: 250000 }
+            }
+          },
+          {
+            orderNo: "ORD-219",
+            orderDate: "12-Nov-2026",
+            status: "WHITE",
+            divisions: {
+              gd: { gr: 12, fineAmt: 180000, otherAmt: 12000, pbsAmt: 300000 },
+              rg: { gr: 8,  fineAmt: 95000,  otherAmt: 8000,  pbsAmt: 150000 },
+              ab: { gr: 5,  fineAmt: 60000,  otherAmt: 5000,  pbsAmt: 100000 },
+              d1: { gr: 15, fineAmt: 140000, otherAmt: 15000, pbsAmt: 250000 },
+              l1: { gr: 5,  fineAmt: 30000,  otherAmt: 5000,  pbsAmt: 100000 }
+            }
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "C-3011",
+        name: "Shree Ganesh Antique Works",
+        zone: "West",
+        paymentIncharge: "Nitin Solanki",
+        salesIncharge: "Pooja Shah",
+        zoneIncharge: "Vikas Deshmukh",
+        orders: [
+          {
+            orderNo: "ORD-312",
+            orderDate: "18-Oct-2026",
+            status: "ORANGE",
+            divisions: {
+              gd: { gr: 5,  fineAmt: 40000,  otherAmt: 5000,  pbsAmt: 90000 },
+              rg: { gr: 4,  fineAmt: 30000,  otherAmt: 4000,  pbsAmt: 70000 },
+              ab: { gr: 10, fineAmt: 110000, otherAmt: 16000, pbsAmt: 180000 },
+              d1: { gr: 3,  fineAmt: 25000,  otherAmt: 3000,  pbsAmt: 60000 },
+              l1: { gr: 2,  fineAmt: 15000,  otherAmt: 2000,  pbsAmt: 50000 }
+            }
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "C-4099",
+        name: "Tribhovandas & Sons",
+        zone: "North",
+        paymentIncharge: "Harpreet Singh",
+        salesIncharge: "Amit Verma",
+        zoneIncharge: "Rajeev Chawla",
+        orders: [
+          {
+            orderNo: "ORD-401",
+            orderDate: "14-Sep-2026",
+            status: "RED",
+            divisions: {
+              gd: { gr: 45, fineAmt: 6200000, otherAmt: 320000, pbsAmt: 5400000 },
+              rg: { gr: 18, fineAmt: 2400000, otherAmt: 110000, pbsAmt: 2200000 },
+              ab: { gr: 12, fineAmt: 1500000, otherAmt: 90000,  pbsAmt: 1800000 },
+              d1: { gr: 15, fineAmt: 1850000, otherAmt: 140000, pbsAmt: 3100000 },
+              l1: { gr: 10, fineAmt: 950000,  otherAmt: 60000,  pbsAmt: 1700000 }
+            }
+          },
+          {
+            orderNo: "ORD-422",
+            orderDate: "24-Oct-2026",
+            status: "ORANGE",
+            divisions: {
+              gd: { gr: 15, fineAmt: 1800000, otherAmt: 85000, pbsAmt: 1400000 },
+              rg: { gr: 8,  fineAmt: 900000,  otherAmt: 40000, pbsAmt: 750000 },
+              ab: { gr: 5,  fineAmt: 450000,  otherAmt: 25000, pbsAmt: 500000 },
+              d1: { gr: 7,  fineAmt: 650000,  otherAmt: 35000, pbsAmt: 800000 },
+              l1: { gr: 5,  fineAmt: 350000,  otherAmt: 15000, pbsAmt: 450000 }
+            }
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "C-5120",
+        name: "Mehta Diamond Castings",
+        zone: "East",
+        paymentIncharge: "Subhash Roy",
+        salesIncharge: "Animesh Sen",
+        zoneIncharge: "Debabrata Ghosh",
+        orders: [
+          {
+            orderNo: "ORD-510",
+            orderDate: "07-Nov-2026",
+            status: "WHITE",
+            divisions: {
+              gd: { gr: 40, fineAmt: 2800000, otherAmt: 120000, pbsAmt: 2100000 },
+              rg: { gr: 75, fineAmt: 3200000, otherAmt: 210000, pbsAmt: 1800000 },
+              ab: { gr: 25, fineAmt: 950000,  otherAmt: 65000,  pbsAmt: 900000 },
+              d1: { gr: 30, fineAmt: 820000,  otherAmt: 85000,  pbsAmt: 1100000 },
+              l1: { gr: 10, fineAmt: 130000,  otherAmt: 20000,  pbsAmt: 500000 }
+            }
+          }
+        ]
+      }
+    ];
+
+    let activeModalParty = null;
+    let expandedRowBucket = null;
+
+    // Populate Bahubali dropdowns dynamically from current PARTIES_DATA
+    function populateBahubaliOptions() {
+      const paySet = [...new Set(PARTIES_DATA.map(p => p.paymentIncharge).filter(Boolean))].sort();
+      const salesSet = [...new Set(PARTIES_DATA.map(p => p.salesIncharge).filter(Boolean))].sort();
+      const zoneSet = [...new Set(PARTIES_DATA.map(p => p.zoneIncharge).filter(Boolean))].sort();
+
+      document.getElementById("selPaymentIncharge").innerHTML =
+        `<option value="ALL">All Payment Incharges</option>` + paySet.map(v => `<option value="${v}">${v}</option>`).join("");
+      document.getElementById("selSalesIncharge").innerHTML =
+        `<option value="ALL">All Sales Incharges</option>` + salesSet.map(v => `<option value="${v}">${v}</option>`).join("");
+      document.getElementById("selZoneIncharge").innerHTML =
+        `<option value="ALL">All Zone Incharges</option>` + zoneSet.map(v => `<option value="${v}">${v}</option>`).join("");
+    }
+
+    // Toggle Division Details Drop Option on Summary Cards
+    function toggleSummaryCardDrop(cardType) {
+      const tbodyId = cardType === "overall" ? "totalReceivablesTableBody" : "overdueReceivablesTableBody";
+      const iconId = cardType === "overall" ? "iconDropOverall" : "iconDropOverdue";
+      const tbody = document.getElementById(tbodyId);
+      const icon = document.getElementById(iconId);
+
+      const isHidden = tbody.classList.contains("hidden");
+      if (isHidden) {
+        tbody.classList.remove("hidden");
+        icon.classList.remove("ph-caret-down");
+        icon.classList.add("ph-caret-up");
+      } else {
+        tbody.classList.add("hidden");
+        icon.classList.remove("ph-caret-up");
+        icon.classList.add("ph-caret-down");
+      }
+    }
+
+    function formatSmartCurrency(amountInr) {
+      if (!amountInr || amountInr === 0) return "0.00L";
+      const crThreshold = 10000000;
+      if (Math.abs(amountInr) >= crThreshold) {
+        return `${(amountInr / crThreshold).toFixed(2)}Cr`;
+      } else {
+        return `${(amountInr / 100000).toFixed(2)}L`;
+      }
+    }
+
+    function formatGramsNoDecimal(grams) {
+      return `${Math.round(grams)} g`;
+    }
+
+    function renderTwoPartPill(gr, amt, pillBgClass, leftBgClass, borderClass) {
+      return `
+        <div class="inline-flex items-stretch rounded-xl border ${borderClass} overflow-hidden shadow-2xs font-mono text-xs font-extrabold">
+          <span class="px-2.5 py-1 ${leftBgClass} border-r ${borderClass} flex items-center justify-center whitespace-nowrap">
+            ${Math.round(gr)} g
+          </span>
+          <span class="px-2.5 py-1 ${pillBgClass} flex items-center justify-center whitespace-nowrap">
+            ${formatSmartCurrency(amt)}
+          </span>
+        </div>
+      `;
+    }
+
+    function getPartyBucketTotals(party, bucket, selectedDivs) {
+      let gr = 0, fineAmt = 0, otherAmt = 0, pbsAmt = 0;
+      const divBreakdown = {
+        gd: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        rg: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        ab: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        d1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        l1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 }
+      };
+
+      party.orders.forEach(ord => {
+        const matchesBucket = (bucket === "ALL_COLORS" || bucket === "PBS_ALL" || ord.status === bucket);
+        if (!matchesBucket) return;
+
+        DIVISIONS.forEach(div => {
+          if (selectedDivs.includes(div) && ord.divisions[div]) {
+            const d = ord.divisions[div];
+            divBreakdown[div].gr += d.gr;
+            divBreakdown[div].fineAmt += d.fineAmt;
+            divBreakdown[div].otherAmt += d.otherAmt;
+            divBreakdown[div].pbsAmt += d.pbsAmt;
+
+            gr += d.gr;
+            fineAmt += d.fineAmt;
+            otherAmt += d.otherAmt;
+            pbsAmt += d.pbsAmt;
+          }
+        });
+      });
+
+      return { gr, fineAmt, otherAmt, totalAmt: fineAmt + otherAmt, pbsAmt, divBreakdown };
+    }
+
+    function toggleDropdown(menuId) {
+      const menu = document.getElementById(menuId);
+      const isHidden = menu.classList.contains("hidden");
+      document.querySelectorAll(".filter-dropdown-menu, #bahubaliMenu").forEach(m => m.classList.add("hidden"));
+      if (isHidden) menu.classList.remove("hidden");
+    }
+
+    function toggleModalDropdown(menuId) {
+      const menu = document.getElementById(menuId);
+      const isHidden = menu.classList.contains("hidden");
+      document.getElementById("modalDivMenu").classList.add("hidden");
+      document.getElementById("modalDayMenu").classList.add("hidden");
+      if (isHidden) menu.classList.remove("hidden");
+    }
+
+    document.addEventListener("click", function(event) {
+      if (!event.target.closest("#zoneDropdownBtn") && !event.target.closest("#zoneMenu") &&
+          !event.target.closest("#divDropdownBtn") && !event.target.closest("#divMenu") &&
+          !event.target.closest("#bahubaliDropdownBtn") && !event.target.closest("#bahubaliMenu")) {
+        document.querySelectorAll(".filter-dropdown-menu, #bahubaliMenu").forEach(m => m.classList.add("hidden"));
+      }
+      if (!event.target.closest("#modalDivBtn") && !event.target.closest("#modalDivMenu") &&
+          !event.target.closest("#modalDayBtn") && !event.target.closest("#modalDayMenu")) {
+        const mDiv = document.getElementById("modalDivMenu");
+        const mDay = document.getElementById("modalDayMenu");
+        if (mDiv) mDiv.classList.add("hidden");
+        if (mDay) mDay.classList.add("hidden");
+      }
+    });
+
+    function handleRoleChange(role) {
+      const roleMap = {
+        ALL_ZONE: { name: "Mahendra Jain", badge: "ALL ZONE", initials: "MJ" },
+        OPERATIONS: { name: "Tarak Shah", badge: "OPERATIONS", initials: "TS" },
+        PAYMENT_COORD: { name: "Ujjwala Pawaskar", badge: "PAYMENT COORD", initials: "UP" },
+        EDITOR: { name: "Manish", badge: "EDITOR", initials: "M" }
+      };
+      const cfg = roleMap[role];
+      document.getElementById("userNameLabel").textContent = cfg.name;
+      document.getElementById("userBadgeRole").textContent = cfg.badge;
+      document.getElementById("avatarInitials").textContent = cfg.initials;
+      showToast(`Switched to ${cfg.name} (${cfg.badge})`);
+    }
+
+    function toggleAllZones(checked) {
+      document.querySelectorAll(".zone-cb").forEach(cb => { cb.checked = checked; });
+      updateZoneDropdownLabel();
+      applyFilters();
+    }
+    function handleZoneChange() {
+      const zoneCbs = document.querySelectorAll(".zone-cb");
+      document.getElementById("cbZoneAll").checked = Array.from(zoneCbs).every(cb => cb.checked);
+      updateZoneDropdownLabel();
+      applyFilters();
+    }
+    function updateZoneDropdownLabel() {
+      const checked = Array.from(document.querySelectorAll(".zone-cb:checked"));
+      const label = document.getElementById("zoneDropdownLabel");
+      if (checked.length === 5) label.textContent = "Zone: All (5)";
+      else if (checked.length === 0) label.textContent = "Zone: None";
+      else label.textContent = `Zone: ${checked.map(c => c.value).join(", ")}`;
+    }
+
+    function toggleAllDivisions(checked) {
+      document.querySelectorAll(".div-cb").forEach(cb => { cb.checked = checked; });
+      updateDivisionDropdownLabel();
+      applyFilters();
+    }
+    function handleDivisionChange() {
+      const divCbs = document.querySelectorAll(".div-cb");
+      document.getElementById("cbDivAll").checked = Array.from(divCbs).every(cb => cb.checked);
+      updateDivisionDropdownLabel();
+      applyFilters();
+    }
+    function updateDivisionDropdownLabel() {
+      const checked = Array.from(document.querySelectorAll(".div-cb:checked"));
+      const label = document.getElementById("divDropdownLabel");
+      if (checked.length === 5) label.textContent = "Division: All (5)";
+      else if (checked.length === 0) label.textContent = "Division: None";
+      else label.textContent = `Division: ${checked.map(c => c.value.toUpperCase()).join(", ")}`;
+    }
+
+    function updateBahubaliLabel() {
+      const p = document.getElementById("selPaymentIncharge").value;
+      const s = document.getElementById("selSalesIncharge").value;
+      const z = document.getElementById("selZoneIncharge").value;
+      const activeCount = [p, s, z].filter(v => v !== "ALL").length;
+      document.getElementById("bahubaliDropdownLabel").textContent = activeCount > 0 ? `Bahubali (${activeCount})` : "Bahubali: All";
+    }
+
+    function resetBahubaliFilters() {
+      document.getElementById("selPaymentIncharge").value = "ALL";
+      document.getElementById("selSalesIncharge").value = "ALL";
+      document.getElementById("selZoneIncharge").value = "ALL";
+      updateBahubaliLabel();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchTerm = document.getElementById("partySearchInput").value.trim().toLowerCase();
+      const selPayment = document.getElementById("selPaymentIncharge").value;
+      const selSales = document.getElementById("selSalesIncharge").value;
+      const selZone = document.getElementById("selZoneIncharge").value;
+
+      const selectedZones = Array.from(document.querySelectorAll(".zone-cb:checked")).map(cb => cb.value);
+      const selectedDivs = Array.from(document.querySelectorAll(".div-cb:checked")).map(cb => cb.value);
+
+      const filtered = PARTIES_DATA.filter(item => {
+        if (selectedZones.length > 0 && !selectedZones.includes(item.zone)) return false;
+        if (selPayment !== "ALL" && item.paymentIncharge !== selPayment) return false;
+        if (selSales !== "ALL" && item.salesIncharge !== selSales) return false;
+        if (selZone !== "ALL" && item.zoneIncharge !== selZone) return false;
+
+        if (searchTerm) {
+          const matchName = item.name.toLowerCase().includes(searchTerm);
+          const matchCode = item.code.toLowerCase().includes(searchTerm);
+          if (!matchName && !matchCode) return false;
+        }
+        return true;
+      });
+
+      renderTwoSummaryCards(filtered, selectedDivs);
+      renderLedgerTable(filtered, selectedDivs);
+    }
+
+    function renderTwoSummaryCards(data, selectedDivs) {
+      const totMap = { gd: { gr: 0, amt: 0, pbs: 0 }, rg: { gr: 0, amt: 0, pbs: 0 }, ab: { gr: 0, amt: 0, pbs: 0 }, d1: { gr: 0, amt: 0, pbs: 0 }, l1: { gr: 0, amt: 0, pbs: 0 } };
+      const ovdMap = { gd: { gr: 0, amt: 0, pbs: 0 }, rg: { gr: 0, amt: 0, pbs: 0 }, ab: { gr: 0, amt: 0, pbs: 0 }, d1: { gr: 0, amt: 0, pbs: 0 }, l1: { gr: 0, amt: 0, pbs: 0 } };
+
+      data.forEach(party => {
+        party.orders.forEach(ord => {
+          const isOverdue = (ord.status === "RED" || ord.status === "ORANGE");
+          DIVISIONS.forEach(div => {
+            if (selectedDivs.includes(div) && ord.divisions[div]) {
+              const d = ord.divisions[div];
+              const diamondCombined = d.fineAmt + d.otherAmt;
+
+              totMap[div].gr += d.gr;
+              totMap[div].amt += diamondCombined;
+              totMap[div].pbs += d.pbsAmt;
+
+              if (isOverdue) {
+                ovdMap[div].gr += d.gr;
+                ovdMap[div].amt += diamondCombined;
+                ovdMap[div].pbs += d.pbsAmt;
+              }
+            }
+          });
+        });
+      });
+
+      const totBody = document.getElementById("totalReceivablesTableBody");
+      totBody.innerHTML = DIVISIONS.map(div => {
+        const r = totMap[div];
+        const dimmed = !selectedDivs.includes(div);
+        return `
+          <tr class="${dimmed ? 'opacity-40 bg-slate-50' : 'hover:bg-amber-50/60 transition'}">
+            <td class="py-2 px-3 text-left font-sans font-extrabold text-slate-800 bg-amber-50/40 whitespace-nowrap">${DIVISION_LABELS[div]}</td>
+            <td class="py-2 px-3 text-amber-800">${formatGramsNoDecimal(r.gr)}</td>
+            <td class="py-2 px-3 text-slate-900">${formatSmartCurrency(r.amt)}</td>
+            <td class="py-2 px-3 text-purple-900 bg-purple-50/40">${formatSmartCurrency(r.pbs)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const sumTotGr = DIVISIONS.reduce((s, d) => s + totMap[d].gr, 0);
+      const sumTotAmt = DIVISIONS.reduce((s, d) => s + totMap[d].amt, 0);
+      const sumTotPbs = DIVISIONS.reduce((s, d) => s + totMap[d].pbs, 0);
+
+      document.getElementById("totRecFine").textContent = formatGramsNoDecimal(sumTotGr);
+      document.getElementById("totRecAmt").textContent = formatSmartCurrency(sumTotAmt);
+      document.getElementById("totRecPbs").textContent = formatSmartCurrency(sumTotPbs);
+
+      const ovdBody = document.getElementById("overdueReceivablesTableBody");
+      ovdBody.innerHTML = DIVISIONS.map(div => {
+        const r = ovdMap[div];
+        const dimmed = !selectedDivs.includes(div);
+        return `
+          <tr class="${dimmed ? 'opacity-40 bg-slate-50' : 'hover:bg-rose-50/60 transition'}">
+            <td class="py-2 px-3 text-left font-sans font-extrabold text-rose-950 bg-rose-50/40 whitespace-nowrap">${DIVISION_LABELS[div]}</td>
+            <td class="py-2 px-3 text-amber-900">${formatGramsNoDecimal(r.gr)}</td>
+            <td class="py-2 px-3 text-rose-800">${formatSmartCurrency(r.amt)}</td>
+            <td class="py-2 px-3 text-purple-900 bg-purple-50/40">${formatSmartCurrency(r.pbs)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const sumOvdGr = DIVISIONS.reduce((s, d) => s + ovdMap[d].gr, 0);
+      const sumOvdAmt = DIVISIONS.reduce((s, d) => s + ovdMap[d].amt, 0);
+      const sumOvdPbs = DIVISIONS.reduce((s, d) => s + ovdMap[d].pbs, 0);
+
+      document.getElementById("ovdRecFine").textContent = formatGramsNoDecimal(sumOvdGr);
+      document.getElementById("ovdRecAmt").textContent = formatSmartCurrency(sumOvdAmt);
+      document.getElementById("ovdRecPbs").textContent = formatSmartCurrency(sumOvdPbs);
+    }
+
+    function toggleBucketDivision(partyId, bucket) {
+      if (expandedRowBucket && expandedRowBucket.partyId === partyId && expandedRowBucket.bucket === bucket) {
+        expandedRowBucket = null;
+      } else {
+        expandedRowBucket = { partyId, bucket };
+      }
+      applyFilters();
+    }
+
+    function renderLedgerTable(data, selectedDivs) {
+      const tbody = document.getElementById("partyTableBody");
+      const topTotalRow = document.getElementById("partyTableTopTotalRow");
+      const noResults = document.getElementById("noResultsState");
+      document.getElementById("rowCountBadge").textContent = `${data.length} Parties`;
+
+      if (data.length === 0) {
+        tbody.innerHTML = "";
+        topTotalRow.innerHTML = "";
+        noResults.classList.remove("hidden");
+        return;
+      }
+      noResults.classList.add("hidden");
+
+      let footWhite = { gr: 0, amt: 0 };
+      let footGreen = { gr: 0, amt: 0 };
+      let footOrange = { gr: 0, amt: 0 };
+      let footRed = { gr: 0, amt: 0 };
+      let footTotal = { gr: 0, amt: 0 };
+      let footPbs = 0;
+
+      tbody.innerHTML = data.map((item, idx) => {
+        const wTot = getPartyBucketTotals(item, "WHITE", selectedDivs);
+        const gTot = getPartyBucketTotals(item, "GREEN", selectedDivs);
+        const oTot = getPartyBucketTotals(item, "ORANGE", selectedDivs);
+        const rTot = getPartyBucketTotals(item, "RED", selectedDivs);
+        const allTot = getPartyBucketTotals(item, "ALL_COLORS", selectedDivs);
+
+        footWhite.gr += wTot.gr;   footWhite.amt += wTot.totalAmt;
+        footGreen.gr += gTot.gr;   footGreen.amt += gTot.totalAmt;
+        footOrange.gr += oTot.gr;  footOrange.amt += oTot.totalAmt;
+        footRed.gr += rTot.gr;     footRed.amt += rTot.totalAmt;
+        footTotal.gr += allTot.gr; footTotal.amt += allTot.totalAmt;
+        footPbs += allTot.pbsAmt;
+
+        const isExpanded = expandedRowBucket && expandedRowBucket.partyId === item.id;
+        const activeBucket = isExpanded ? expandedRowBucket.bucket : null;
+
+        const buildColorCell = (bucketKey, totObj, cellClass, cfg) => {
+          if (totObj.gr === 0 && totObj.totalAmt === 0) {
+            return `<td class="py-3 px-2.5 text-center border-r border-slate-200 ${cellClass}"><span class="text-slate-300 font-bold">—</span></td>`;
+          }
+          const isBtnActive = (isExpanded && activeBucket === bucketKey);
+          return `
+            <td class="py-3 px-2.5 text-center border-r border-slate-200 ${cellClass}">
+              <div class="flex flex-col items-center gap-1.5">
+                ${renderTwoPartPill(totObj.gr, totObj.totalAmt, cfg.pillBg, cfg.leftBg, cfg.border)}
+                <button onclick="toggleBucketDivision(${item.id}, '${bucketKey}')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold border transition flex items-center gap-1 cursor-pointer ${isBtnActive ? 'bg-slate-900 text-white border-slate-900 shadow-2xs' : 'bg-white/90 hover:bg-white text-slate-700 border-slate-300'}">
+                  <span>Division</span>
+                  <i class="ph-bold ${isBtnActive ? 'ph-caret-up' : 'ph-caret-down'} text-[10px]"></i>
+                </button>
+              </div>
+            </td>
+          `;
+        };
+
+        const isTotalBtnActive = (isExpanded && activeBucket === "ALL_COLORS");
+        const isPbsBtnActive = (isExpanded && activeBucket === "PBS_ALL");
+
+        let mainRowHtml = `
+          <tr class="hover:bg-amber-50/40 transition-colors duration-100 group">
+            <td class="py-3 px-3 text-center font-mono font-bold text-slate-400 bg-amber-50/30 border-r border-slate-200">${idx + 1}</td>
+
+            <td class="py-3 px-4 border-r border-slate-200">
+              <div class="font-extrabold text-slate-900 group-hover:text-amber-700 cursor-pointer text-xs uppercase" onclick="openPartyModal(${item.id})">
+                ${item.name}
+              </div>
+              <div class="text-[10px] text-slate-500 font-mono mt-0.5">
+                ${item.code} &bull; ${item.zone} Zone
+              </div>
+            </td>
+
+            ${buildColorCell("WHITE", wTot, "col-cell-white", STATUS_CONFIG.WHITE)}
+            ${buildColorCell("GREEN", gTot, "col-cell-green", STATUS_CONFIG.GREEN)}
+            ${buildColorCell("ORANGE", oTot, "col-cell-orange", STATUS_CONFIG.ORANGE)}
+            ${buildColorCell("RED", rTot, "col-cell-red", STATUS_CONFIG.RED)}
+
+            <td class="py-3 px-3 text-center border-r border-amber-300 col-cell-total">
+              <div class="flex flex-col items-center gap-1.5">
+                ${renderTwoPartPill(allTot.gr, allTot.totalAmt, "bg-amber-50 text-slate-950", "bg-amber-200/80 text-amber-950", "border-amber-400")}
+                <button onclick="toggleBucketDivision(${item.id}, 'ALL_COLORS')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold border transition flex items-center gap-1 cursor-pointer ${isTotalBtnActive ? 'bg-amber-900 text-white border-amber-900 shadow-2xs' : 'bg-white hover:bg-amber-100 text-amber-950 border-amber-400'}">
+                  <span>Division</span>
+                  <i class="ph-bold ${isTotalBtnActive ? 'ph-caret-up' : 'ph-caret-down'} text-[10px]"></i>
+                </button>
+              </div>
+            </td>
+
+            <td class="py-3 px-3 text-center border-r border-purple-200 col-cell-pbs">
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="inline-block px-3 py-1 rounded-xl bg-purple-100/80 border border-purple-300 font-mono font-extrabold text-purple-950 text-xs">
+                  ${formatSmartCurrency(allTot.pbsAmt)}
+                </span>
+                <button onclick="toggleBucketDivision(${item.id}, 'PBS_ALL')" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold border transition flex items-center gap-1 cursor-pointer ${isPbsBtnActive ? 'bg-purple-900 text-white border-purple-900 shadow-2xs' : 'bg-white hover:bg-purple-100 text-purple-950 border-purple-300'}">
+                  <span>Division</span>
+                  <i class="ph-bold ${isPbsBtnActive ? 'ph-caret-up' : 'ph-caret-down'} text-[10px]"></i>
+                </button>
+              </div>
+            </td>
+
+            <td class="py-3 px-3 text-center">
+              <button onclick="openPartyModal(${item.id})" class="px-3 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl text-xs font-bold transition shadow-2xs flex items-center gap-1 mx-auto cursor-pointer">
+                <i class="ph-bold ph-eye"></i>
+                <span>View</span>
+              </button>
+            </td>
+          </tr>
+        `;
+
+        if (isExpanded && activeBucket) {
+          const bucketData = getPartyBucketTotals(item, activeBucket, selectedDivs);
+          const cfg = STATUS_CONFIG[activeBucket];
+
+          const divRows = DIVISIONS.map(div => {
+            const d = bucketData.divBreakdown[div];
+            const dimmed = !selectedDivs.includes(div);
+            return `
+              <tr class="${dimmed ? 'opacity-40' : 'hover:bg-amber-50/50'}">
+                <td class="py-1.5 px-3 text-left font-sans font-extrabold text-slate-800 bg-slate-50">${DIVISION_LABELS[div]}</td>
+                <td class="py-1.5 px-3 font-mono font-bold text-amber-800">${formatGramsNoDecimal(d.gr)}</td>
+                <td class="py-1.5 px-3 font-mono font-bold text-slate-900">${formatSmartCurrency(d.fineAmt)}</td>
+                <td class="py-1.5 px-3 font-mono font-bold text-blue-900">${formatSmartCurrency(d.otherAmt)}</td>
+                <td class="py-1.5 px-3 font-mono font-bold text-purple-900 bg-purple-50/50">${formatSmartCurrency(d.pbsAmt)}</td>
+              </tr>
+            `;
+          }).join("");
+
+          mainRowHtml += `
+            <tr class="bg-amber-50/40">
+              <td colspan="9" class="p-3.5 border-b-2 border-amber-300">
+                <div class="max-w-3xl mx-auto bg-white rounded-xl border-2 ${cfg.border} shadow-sm overflow-hidden">
+                  <div class="px-4 py-2 ${cfg.headerBg} flex flex-wrap items-center justify-between gap-2 border-b ${cfg.border}">
+                    <div class="flex items-center gap-2">
+                      <span class="font-black text-xs uppercase">${item.name} — ${cfg.label}</span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs font-black">
+                      <span class="px-2.5 py-0.5 rounded bg-white border ${cfg.border}">${Math.round(bucketData.gr)}GR</span>
+                      <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white">${formatSmartCurrency(bucketData.totalAmt)}</span>
+                      <span class="px-2.5 py-0.5 rounded bg-purple-700 text-white">PBS: ${formatSmartCurrency(bucketData.pbsAmt)}</span>
+                      <button onclick="expandedRowBucket=null; applyFilters();" class="ml-1 text-slate-600 hover:text-slate-950 cursor-pointer" title="Close"><i class="ph-bold ph-x"></i></button>
+                    </div>
+                  </div>
+                  <table class="w-full text-center border-collapse excel-grid text-xs">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-800 font-black uppercase text-[10px]">
+                        <th class="py-1.5 px-3 text-left">Division</th>
+                        <th class="py-1.5 px-3">Gold + Labour + Colour Stone Amt</th>
+                        <th class="py-1.5 px-3">Diamond Amt</th>
+                        <th class="py-1.5 px-3">Other Amt</th>
+                        <th class="py-1.5 px-3 bg-purple-50 text-purple-950">PBS Amt</th>
+                      </tr>
+                    </thead>
+                    <tbody>${divRows}</tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+
+        return mainRowHtml;
+      }).join("");
+
+      // Top-Pinned Total Row Above Within Credit Date & All Colors
+      topTotalRow.innerHTML = `
+        <td colspan="2" class="py-3 px-4 text-left font-black text-amber-950 uppercase tracking-wider border-r border-amber-400 bg-amber-300/80">
+          TOTAL (${data.length} Parties)
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400">
+          ${renderTwoPartPill(footWhite.gr, footWhite.amt, "bg-white text-slate-900", "bg-slate-100 text-slate-800", "border-slate-300")}
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400">
+          ${renderTwoPartPill(footGreen.gr, footGreen.amt, "bg-emerald-50 text-emerald-950", "bg-emerald-200/80 text-emerald-950", "border-emerald-400")}
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400">
+          ${renderTwoPartPill(footOrange.gr, footOrange.amt, "bg-amber-50 text-amber-950", "bg-amber-200/80 text-amber-950", "border-amber-400")}
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400">
+          ${renderTwoPartPill(footRed.gr, footRed.amt, "bg-rose-50 text-rose-950", "bg-rose-200/80 text-rose-950", "border-rose-400")}
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400 bg-amber-300/60">
+          ${renderTwoPartPill(footTotal.gr, footTotal.amt, "bg-white text-slate-950", "bg-amber-300 text-amber-950", "border-amber-500")}
+        </td>
+        <td class="py-3 px-2.5 text-center border-r border-amber-400 bg-purple-200/70">
+          <span class="inline-block px-3 py-1 rounded-xl bg-white border border-purple-400 font-mono font-black text-purple-950 text-xs shadow-2xs">
+            ${formatSmartCurrency(footPbs)}
+          </span>
+        </td>
+        <td class="py-3 px-3 text-center text-[10px] text-amber-950 font-extrabold bg-amber-300/60">ALL TOTALS</td>
+      `;
+    }
+
+    // CSV / GOOGLE SHEET DATA LOADER
+    function openDataImportModal() {
+      document.getElementById("dataImportModal").classList.remove("hidden");
+    }
+    function closeDataImportModal() {
+      document.getElementById("dataImportModal").classList.add("hidden");
+    }
+
+    function downloadSampleTemplateCSV() {
+      const headers = [
+        "Code", "PartyName", "Zone", "PaymentIncharge", "SalesIncharge", "ZoneIncharge",
+        "OrderNo", "OrderDate", "Status", "Division", "Grams", "DiamondAmt", "OtherAmt", "PbsAmt"
+      ];
+      const sampleRows = [
+        ["C-1042", "MANISH (Zaveri Bullion)", "West", "Ramesh Sharma", "Kiran Patil", "Vikas Deshmukh", "ORD-101", "02-Nov-2026", "WHITE", "gd", "60", "8500000", "450000", "6200000"],
+        ["C-1042", "MANISH (Zaveri Bullion)", "West", "Ramesh Sharma", "Kiran Patil", "Vikas Deshmukh", "ORD-108", "09-Nov-2026", "GREEN", "d1", "8", "420000", "20000", "1200000"],
+        ["C-4099", "Tribhovandas & Sons", "North", "Harpreet Singh", "Amit Verma", "Rajeev Chawla", "ORD-401", "14-Sep-2026", "RED", "gd", "45", "6200000", "320000", "5400000"]
+      ];
+      triggerCSVDownload([headers, ...sampleRows], "Mukti_Gold_Data_Template.csv");
+      showToast("CSV template downloaded");
+    }
+
+    function parseCSVTextAndLoad(csvText, sourceLabel) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) {
+        showToast("CSV file is empty or missing rows");
+        return;
+      }
+
+      const partyMap = new Map();
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, "").trim());
+        if (cols.length < 14) continue;
+
+        const [code, name, zone, payInc, salesInc, zoneInc, orderNo, orderDate, rawStatus, rawDiv, gr, fineAmt, otherAmt, pbsAmt] = cols;
+        const status = ["WHITE", "GREEN", "ORANGE", "RED"].includes(rawStatus.toUpperCase()) ? rawStatus.toUpperCase() : "WHITE";
+        const div = DIVISIONS.includes(rawDiv.toLowerCase()) ? rawDiv.toLowerCase() : "gd";
+
+        if (!partyMap.has(code)) {
+          partyMap.set(code, {
+            id: partyMap.size + 1,
+            code,
+            name,
+            zone: zone || "West",
+            paymentIncharge: payInc || "-",
+            salesIncharge: salesInc || "-",
+            zoneIncharge: zoneInc || "-",
+            ordersMap: new Map()
+          });
+        }
+
+        const partyObj = partyMap.get(code);
+        const ordKey = `${orderNo}_${orderDate}_${status}`;
+        if (!partyObj.ordersMap.has(ordKey)) {
+          partyObj.ordersMap.set(ordKey, {
+            orderNo: orderNo || `ORD-${i}`,
+            orderDate: orderDate || "01-Dec-2026",
+            status,
+            divisions: {
+              gd: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+              rg: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+              ab: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+              d1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+              l1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 }
+            }
+          });
+        }
+
+        const ordObj = partyObj.ordersMap.get(ordKey);
+        ordObj.divisions[div].gr += parseFloat(gr) || 0;
+        ordObj.divisions[div].fineAmt += parseFloat(fineAmt) || 0;
+        ordObj.divisions[div].otherAmt += parseFloat(otherAmt) || 0;
+        ordObj.divisions[div].pbsAmt += parseFloat(pbsAmt) || 0;
+      }
+
+      const parsedParties = Array.from(partyMap.values()).map(p => ({
+        id: p.id,
+        code: p.code,
+        name: p.name,
+        zone: p.zone,
+        paymentIncharge: p.paymentIncharge,
+        salesIncharge: p.salesIncharge,
+        zoneIncharge: p.zoneIncharge,
+        orders: Array.from(p.ordersMap.values())
+      }));
+
+      if (parsedParties.length === 0) {
+        showToast("No valid rows found in file");
+        return;
+      }
+
+      PARTIES_DATA = parsedParties;
+      expandedRowBucket = null;
+      populateBahubaliOptions();
+      document.getElementById("dataSourceBadge").textContent = sourceLabel;
+      closeDataImportModal();
+      applyFilters();
+      showToast(`Loaded ${parsedParties.length} parties from ${sourceLabel}`);
+    }
+
+    function handleCSVFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        parseCSVTextAndLoad(e.target.result, file.name);
+      };
+      reader.readAsText(file);
+    }
+
+    async function loadFromGoogleSheetUrl() {
+      const url = document.getElementById("googleSheetCsvUrl").value.trim();
+      if (!url) {
+        showToast("Please paste a published Google Sheet CSV URL");
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        parseCSVTextAndLoad(text, "Google Sheet Live");
+      } catch (err) {
+        showToast("Unable to fetch Google Sheet URL");
+      }
+    }
+
+    // CENTER POPUP MODAL LOGIC
+    function openPartyModal(partyId) {
+      const party = PARTIES_DATA.find(p => p.id === partyId);
+      if (!party) return;
+      activeModalParty = party;
+
+      document.getElementById("modalPartyType").textContent = "CUSTOMER RECEIVABLES";
+      document.getElementById("modalPartyName").textContent = party.name;
+      document.getElementById("modalPartyMeta").textContent = `${party.code} • ${party.zone} Zone`;
+
+      document.getElementById("modalPaymentIncharge").textContent = party.paymentIncharge;
+      document.getElementById("modalSalesIncharge").textContent = party.salesIncharge;
+      document.getElementById("modalZoneIncharge").textContent = party.zoneIncharge;
+
+      document.getElementById("cbModalDivAll").checked = true;
+      document.querySelectorAll(".modal-div-cb").forEach(cb => { cb.checked = true; });
+
+      const uniqueDates = [...new Set(party.orders.map(o => o.orderDate))];
+      document.getElementById("cbModalDayAll").checked = true;
+      const datesContainer = document.getElementById("modalOrderDatesList");
+      datesContainer.innerHTML = uniqueDates.map(dt => `
+        <label class="flex items-center gap-2 px-2 py-1 hover:bg-amber-50 rounded cursor-pointer">
+          <input type="checkbox" value="${dt}" class="modal-day-cb rounded text-amber-600 w-3.5 h-3.5" checked onchange="handleModalFilterChange()">
+          <span class="font-bold text-slate-800">${dt}</span>
+        </label>
+      `).join("");
+
+      updateModalMatrix();
+      document.getElementById("partyCenterModal").classList.remove("hidden");
+    }
+
+    function toggleAllModalDivs(checked) {
+      document.querySelectorAll(".modal-div-cb").forEach(cb => { cb.checked = checked; });
+      handleModalFilterChange();
+    }
+
+    function toggleAllModalDays(checked) {
+      document.querySelectorAll(".modal-day-cb").forEach(cb => { cb.checked = checked; });
+      handleModalFilterChange();
+    }
+
+    function handleModalFilterChange() {
+      const divCbs = Array.from(document.querySelectorAll(".modal-div-cb"));
+      const checkedDivs = divCbs.filter(cb => cb.checked);
+      document.getElementById("cbModalDivAll").checked = (checkedDivs.length === divCbs.length);
+      document.getElementById("modalDivLabel").textContent = checkedDivs.length === 5
+        ? "Division Wise: All (5)"
+        : `Division Wise: ${checkedDivs.map(c => c.value.toUpperCase()).join(", ") || "None"}`;
+
+      const dayCbs = Array.from(document.querySelectorAll(".modal-day-cb"));
+      const checkedDays = dayCbs.filter(cb => cb.checked);
+      document.getElementById("cbModalDayAll").checked = (checkedDays.length === dayCbs.length);
+      document.getElementById("modalDayLabel").textContent = checkedDays.length === dayCbs.length
+        ? `Daywise (Order Dates): All (${dayCbs.length})`
+        : `Order Dates: ${checkedDays.length} Selected`;
+
+      updateModalMatrix();
+    }
+
+    function updateModalMatrix() {
+      if (!activeModalParty) return;
+      const p = activeModalParty;
+
+      const selectedDivs = Array.from(document.querySelectorAll(".modal-div-cb:checked")).map(cb => cb.value);
+      const selectedDates = Array.from(document.querySelectorAll(".modal-day-cb:checked")).map(cb => cb.value);
+
+      const agg = {
+        gd: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        rg: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        ab: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        d1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 },
+        l1: { gr: 0, fineAmt: 0, otherAmt: 0, pbsAmt: 0 }
+      };
+
+      p.orders.forEach(ord => {
+        if (!selectedDates.includes(ord.orderDate)) return;
+        DIVISIONS.forEach(div => {
+          if (selectedDivs.includes(div) && ord.divisions[div]) {
+            agg[div].gr += ord.divisions[div].gr;
+            agg[div].fineAmt += ord.divisions[div].fineAmt;
+            agg[div].otherAmt += ord.divisions[div].otherAmt;
+            agg[div].pbsAmt += ord.divisions[div].pbsAmt;
+          }
+        });
+      });
+
+      let sumGr = 0, sumFineAmt = 0, sumOtherAmt = 0, sumPbsAmt = 0;
+      const matrixBody = document.getElementById("modalDivisionMatrixBody");
+
+      matrixBody.innerHTML = DIVISIONS.map(div => {
+        const d = agg[div];
+        const dimmed = !selectedDivs.includes(div);
+        sumGr += d.gr;
+        sumFineAmt += d.fineAmt;
+        sumOtherAmt += d.otherAmt;
+        sumPbsAmt += d.pbsAmt;
+
+        return `
+          <tr class="${dimmed ? 'opacity-40 bg-slate-50' : 'hover:bg-amber-50/50'}">
+            <td class="py-2 px-3 text-left font-sans font-extrabold text-slate-800 bg-amber-50/40 whitespace-nowrap">${DIVISION_LABELS[div]}</td>
+            <td class="py-2 px-2.5 text-amber-800">${formatGramsNoDecimal(d.gr)}</td>
+            <td class="py-2 px-2.5 text-slate-900">${formatSmartCurrency(d.fineAmt)}</td>
+            <td class="py-2 px-2.5 text-blue-900">${formatSmartCurrency(d.otherAmt)}</td>
+            <td class="py-2 px-2.5 text-purple-900 bg-purple-50/40">${formatSmartCurrency(d.pbsAmt)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const combinedDiamondAmt = sumFineAmt + sumOtherAmt;
+      document.getElementById("modalTopGrBadge").textContent = `${Math.round(sumGr)}GR`;
+      document.getElementById("modalTopAmtBadge").textContent = formatSmartCurrency(combinedDiamondAmt);
+
+      document.getElementById("modalMatrixTotGr").textContent = formatGramsNoDecimal(sumGr);
+      document.getElementById("modalMatrixTotFineAmt").textContent = formatSmartCurrency(sumFineAmt);
+      document.getElementById("modalMatrixTotOtherAmt").textContent = formatSmartCurrency(sumOtherAmt);
+      document.getElementById("modalMatrixTotPbsAmt").textContent = formatSmartCurrency(sumPbsAmt);
+    }
+
+    function closePartyModal() {
+      document.getElementById("partyCenterModal").classList.add("hidden");
+    }
+
+    function downloadRojmalCSV() {
+      if (!activeModalParty) return;
+      const p = activeModalParty;
+      const selectedDivs = Array.from(document.querySelectorAll(".modal-div-cb:checked")).map(cb => cb.value);
+      const selectedDates = Array.from(document.querySelectorAll(".modal-day-cb:checked")).map(cb => cb.value);
+
+      let rows = [
+        ["MUKTI GOLD PVT LTD - ROJMAL LEDGER"],
+        ["Party Name", p.name],
+        ["Party Code", p.code],
+        ["Zone", p.zone],
+        ["Selected Order Dates", selectedDates.join(" | ")],
+        ["Note", "The ledger is available in Rojmal."],
+        [],
+        ["Order No", "Order Date", "Status", "Division", "Gold + Labour + Colour Stone Amt (g)", "Diamond Amt (INR)", "Other Amt (INR)"]
+      ];
+
+      p.orders.forEach(ord => {
+        if (!selectedDates.includes(ord.orderDate)) return;
+        DIVISIONS.forEach(div => {
+          if (!selectedDivs.includes(div)) return;
+          const d = ord.divisions[div];
+          rows.push([ord.orderNo, ord.orderDate, ord.status, DIVISION_LABELS[div], Math.round(d.gr), d.fineAmt, d.otherAmt]);
+        });
+      });
+
+      triggerCSVDownload(rows, `${p.code}_${p.name.replace(/[^a-zA-Z0-9]/g, "_")}_Rojmal.csv`);
+      showToast(`Rojmal exported for ${p.name}`);
+    }
+
+    function downloadPbsCSV() {
+      if (!activeModalParty) return;
+      const p = activeModalParty;
+      const selectedDivs = Array.from(document.querySelectorAll(".modal-div-cb:checked")).map(cb => cb.value);
+      const selectedDates = Array.from(document.querySelectorAll(".modal-day-cb:checked")).map(cb => cb.value);
+
+      let rows = [
+        ["MUKTI GOLD PVT LTD - PBS STATEMENT"],
+        ["Party Name", p.name],
+        ["Party Code", p.code],
+        ["Zone", p.zone],
+        ["Selected Order Dates", selectedDates.join(" | ")],
+        [],
+        ["Order No", "Order Date", "Division", "PBS Amt (INR)"]
+      ];
+
+      let totalPbs = 0;
+      p.orders.forEach(ord => {
+        if (!selectedDates.includes(ord.orderDate)) return;
+        DIVISIONS.forEach(div => {
+          if (!selectedDivs.includes(div)) return;
+          const pbs = ord.divisions[div].pbsAmt;
+          totalPbs += pbs;
+          rows.push([ord.orderNo, ord.orderDate, DIVISION_LABELS[div], pbs]);
+        });
+      });
+      rows.push(["TOTAL PBS", "", "", totalPbs]);
+
+      triggerCSVDownload(rows, `${p.code}_${p.name.replace(/[^a-zA-Z0-9]/g, "_")}_PBS.csv`);
+      showToast(`PBS exported for ${p.name}`);
+    }
+
+    function exportCurrentTableCSV() {
+      const selectedDivs = Array.from(document.querySelectorAll(".div-cb:checked")).map(cb => cb.value);
+      let rows = [
+        ["Party Code", "Party Name", "Zone", "Payment Incharge", "Sales Incharge", "Zone Incharge", "Total Gold+Labour+Stone (g)", "Total Diamond Amt (INR)", "Total PBS Amt (INR)"]
+      ];
+
+      PARTIES_DATA.forEach(p => {
+        const t = getPartyBucketTotals(p, "ALL_COLORS", selectedDivs);
+        rows.push([p.code, p.name, p.zone, p.paymentIncharge, p.salesIncharge, p.zoneIncharge, Math.round(t.gr), t.totalAmt, t.pbsAmt]);
+      });
+
+      triggerCSVDownload(rows, `Mukti_Gold_Customer_Receivables.csv`);
+      showToast("Customer Receivables sheet exported");
+    }
+
+    function triggerCSVDownload(rows, filename) {
+      const csvString = rows.map(r => r.map(v => `"${v}"`).join(",")).join("\n");
+      const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllFilters() {
+      document.getElementById("partySearchInput").value = "";
+      resetBahubaliFilters();
+      toggleAllZones(true);
+      toggleAllDivisions(true);
+      expandedRowBucket = null;
+      applyFilters();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMessage");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.remove("translate-y-20", "opacity-0");
+      el.classList.add("translate-y-0", "opacity-100");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("translate-y-20", "opacity-0");
+        el.classList.remove("translate-y-0", "opacity-100");
+      }, 3000);
+    }
+
+    window.onload = function() {
+      populateBahubaliOptions();
+      updateZoneDropdownLabel();
+      updateDivisionDropdownLabel();
+      applyFilters();
+    };
+  </script>
+</body>
+</html>
